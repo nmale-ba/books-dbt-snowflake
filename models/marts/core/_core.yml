@@ -1,0 +1,53 @@
+models:
+  - name: dim_books
+    description: "One row per book with metadata from the sales files, Goodreads and Google Books."
+    columns:
+      - name: isbn
+        data_tests: [unique, not_null]
+      - name: book_title
+        data_tests: [not_null]
+      - name: rating
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 5
+
+  - name: dim_authors
+    description: "One row per author and publisher group, with lifetime sales."
+    columns:
+      - name: author_id
+        data_tests: [unique, not_null]
+      - name: author_name
+        data_tests: [not_null]
+      - name: total_revenue
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+
+  - name: dim_genres
+    description: "One row per genre with lifetime sales."
+    columns:
+      - name: genre
+        data_tests: [unique, not_null]
+
+  - name: fct_sales
+    description: "Sales fact table: one row per book per year."
+    columns:
+      - name: sales_id
+        data_tests: [unique, not_null]
+      - name: isbn
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_books')
+                field: isbn
+      - name: author_id
+        description: "NULL when the raw file has no author (e.g. annuals like Guinness World Records)."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_authors')
+                field: author_id

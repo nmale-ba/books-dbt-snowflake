@@ -1,0 +1,16 @@
+sources:
+  - name: raw_books
+    description: "Raw yearly UK bestseller files (top 5,000 titles per year), loaded as-is from CSV."
+    database: RAW
+    schema: BOOKS
+    tables:
+      - name: final_books_dataset_2014
+      - name: final_books_dataset_2015
+      - name: final_books_dataset_2016
+      - name: final_books_dataset_2017
+      - name: final_books_dataset_2018
+      - name: final_books_dataset_2019
+      - name: final_books_dataset_2020
+      - name: final_books_dataset_2021
+      - name: final_books_dataset_2022
+      - name: final_books_dataset_2023

@@ -1,0 +1,43 @@
+models:
+  - name: revenue_by_author
+    description: "Total revenue and copies sold per author."
+    columns:
+      - name: author_name
+        data_tests: [unique, not_null]
+
+  - name: revenue_by_publisher
+    description: "Total revenue and copies sold per publisher group."
+    columns:
+      - name: publisher_name
+        data_tests: [unique, not_null]
+
+  - name: sales_by_genre
+    description: "Revenue, copies sold and number of titles per genre."
+    columns:
+      - name: genre
+        data_tests: [unique, not_null]
+
+  - name: top_selling_authors
+    description: "Top 10 authors by copies sold."
+    columns:
+      - name: author_name
+        data_tests: [unique, not_null]
+
+  - name: top_selling_publishers
+    description: "Top 10 publisher groups by copies sold."
+    columns:
+      - name: publisher_group
+        data_tests: [unique, not_null]
+
+  - name: top_selling_books_by_year
+    description: "Top 10 books by revenue for each sales year."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['sales_year', 'isbn']
+
+  - name: yearly_sales_trends
+    description: "Yearly revenue, copies sold, distinct titles and revenue growth."
+    columns:
+      - name: sales_year
+        data_tests: [unique, not_null]
