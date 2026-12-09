@@ -1,0 +1,29 @@
+name: 'books_dbt'
+version: '1.0.0'
+
+# Must match the top-level key in ~/.dbt/profiles.yml
+profile: 'books_dbt'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Folder names below must match the folder names under models/ exactly (lowercase).
+models:
+  books_dbt:
+    staging:
+      +materialized: table
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

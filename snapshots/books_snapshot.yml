@@ -1,0 +1,9 @@
+snapshots:
+  - name: books_snapshot
+    relation: ref('int_books')
+    description: "Tracks changes to book attributes over time (SCD Type 2)."
+    config:
+      schema: snapshots
+      unique_key: isbn
+      strategy: check
+      check_cols: ['book_title', 'author_name', 'publisher_group', 'binding', 'product_class']

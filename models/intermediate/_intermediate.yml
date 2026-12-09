@@ -1,0 +1,64 @@
+models:
+  - name: int_books
+    description: "One row per book (ISBN) with its core attributes."
+    columns:
+      - name: isbn
+        data_tests: [unique, not_null]
+      - name: publisher_group
+        data_tests: [not_null]
+
+  - name: int_goodreads
+    description: "Goodreads title, author, rating and page count per ISBN."
+    columns:
+      - name: isbn
+        data_tests: [unique, not_null]
+      - name: gr_pages
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+
+  - name: int_google_books
+    description: "Google Books metadata (description, pages, first genre) per ISBN."
+    columns:
+      - name: isbn
+        data_tests: [unique, not_null]
+
+  - name: int_sales
+    description: "Yearly sales measures per ISBN."
+    columns:
+      - name: sales_id
+        data_tests: [unique, not_null]
+      - name: isbn
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_books')
+                field: isbn
+      - name: volume_sold
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: sales_value
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+
+  - name: int_authors
+    description: "One row per author and publisher group, with average Goodreads rating."
+    columns:
+      - name: author_id
+        data_tests: [unique, not_null]
+      - name: author_name
+        data_tests: [not_null]
+      - name: avg_rating
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 5

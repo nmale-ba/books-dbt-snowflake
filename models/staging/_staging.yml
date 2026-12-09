@@ -1,0 +1,30 @@
+models:
+  - name: stg_books_sales
+    description: "All yearly bestseller files stacked into one table. One row per ISBN per sales year."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['isbn', 'sales_year']
+    columns:
+      - name: isbn
+        data_tests:
+          - not_null
+      - name: sales_year
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+                quote: false
+      - name: binding
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Paperback', 'Hardback']
+      - name: gr_rating
+        description: "Goodreads rating (0-5). Zero ratings in the raw data are treated as missing."
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 5
